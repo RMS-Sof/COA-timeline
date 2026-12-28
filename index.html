@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer architecture timeline, 1642–2026</title>
+<meta name="claude:search" content="An interactive timeline of computer architecture and organization from 1642 to 2026. Filter by era or theme and search for people, machines and ideas. Entries sit along a vertical bus line.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f3;--card:#fff;--ink:#132a3a;--mute:#4f6673;--line:#c4d1d6;--copper:#a5511f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1d27;--card:#172a37;--ink:#e6eef1;--mute:#9fb5c0;--line:#31495a;--copper:#e99a63;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1d27;--card:#172a37;--ink:#e6eef1;--mute:#9fb5c0;--line:#31495a;--copper:#e99a63;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Source Serif 4",Georgia,serif}
+main{max-width:52rem;margin:auto;padding:2rem 1rem 3rem}
+h1,h2,h3,.y,button,input{font-family:Archivo,system-ui,sans-serif}
+h1{font-size:clamp(2rem,7vw,3.4rem);font-stretch:75%;font-weight:800;line-height:1.02;margin:0 0 .5rem}
+p{margin:.3rem 0}
+input{width:100%;font-size:1rem;padding:.7rem;margin:1rem 0 .6rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}
+button{font-size:.85rem;padding:.35rem .7rem;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+h2{font-stretch:75%;font-size:1.5rem;margin:2rem 0 1rem}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:3.6rem 1fr;gap:1.4rem;position:relative;padding-bottom:1.2rem}
+li::before{content:"";position:absolute;left:4.2rem;top:0;bottom:0;border-left:3px double var(--copper)}
+li::after{content:"";position:absolute;left:calc(4.2rem - 4px);top:.45rem;width:11px;height:11px;background:var(--copper)}
+.y{font-weight:800;font-stretch:75%;font-size:1.3rem;text-align:right;color:var(--copper)}
+article{background:var(--card);padding:.7rem .9rem;border-radius:4px;min-width:0}
+h3{margin:0;font-size:1.05rem}
+.who{font-weight:600}.tag{color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>COA, 1642–2026 | Prof. Rahul M. Samant</h1>
+<p>Significant People & Important Milestones</p>
+<input id="q" type="search" placeholder="Search a person, machine or idea" aria-label="Search the timeline">
+<div class="row" id="eras"></div>
+<div class="row" id="tags"></div>
+<p class="tag" id="count" aria-live="polite"></p>
+<div id="out"></div>
+<p class="tag">Years are of invention, publication, release or award, and some are approximate. This is a selection, not a complete history.</p>
+</main>
+<script>
+const eras=[["Foundations",0],["First computers",1940],["Transistors and mainframes",1955],["Microprocessors and RISC",1970],["Parallel and specialised",2000]];
+const T={P:"Processor",M:"Memory and storage",I:"Ideas and theory",H:"Hardware and devices"};
+const data=`1642|H|Pascaline calculator|Blaise Pascal|Built a mechanical adding machine with automatic carry.
+1837|I|Analytical Engine|Charles Babbage|Designed a general-purpose machine with a separate “mill” (processor) and “store” (memory).
+1843|I|First published program|Ada Lovelace|Described how the Analytical Engine could compute Bernoulli numbers.
+1854|I|Boolean algebra|George Boole|Gave the algebra of logic that digital circuits rely on.
+1936|I|Universal machine|Alan Turing|Defined a single machine able to carry out any computable procedure.
+1937|I|Switching circuit theory|Claude Shannon|Showed that relay circuits can implement Boolean algebra.
+1941|H|Z3 computer|Konrad Zuse|Built a working program-controlled binary computer with floating point.
+1942|H|Atanasoff–Berry Computer|John Atanasoff, Clifford Berry|Used electronic binary arithmetic and regenerative capacitor memory.
+1945|I|Stored-program design|John von Neumann and the EDVAC team|The EDVAC report described instructions and data sharing one memory.
+1946|H|ENIAC|J. Presper Eckert, John Mauchly|Unveiled a large general-purpose electronic computer.
+1947|H|Transistor|John Bardeen, Walter Brattain, William Shockley|Invented the solid-state switch that replaced vacuum tubes.
+1948|M|Manchester Baby|F. C. Williams, Tom Kilburn, Geoff Tootill|Ran the first program stored in electronic memory.
+1949|H|EDSAC|Maurice Wilkes|Built one of the first practical stored-program computers.
+1951|P|Microprogramming|Maurice Wilkes|Proposed implementing the control unit as a stored microprogram.
+1951|I|Booth’s algorithm|Andrew D. Booth|Published a method for signed binary multiplication (devised 1950).
+1953|M|Magnetic core memory|Jay Forrester and team|Brought reliable random-access core memory into service on Whirlwind.
+1958|H|Integrated circuit|Jack Kilby, Robert Noyce (1959)|Put several components on one piece of semiconductor.
+1959|H|MOSFET|Mohamed Atalla, Dawon Kahng|Created the transistor type on which modern chips are built.
+1962|M|Virtual memory on Atlas|Tom Kilburn and team|Let programs use more memory than the main store held, through paging.
+1964|P|IBM System/360|Gene Amdahl, Gerrit Blaauw, Fred Brooks|Separated architecture from implementation across a compatible family.
+1964|P|CDC 6600|Seymour Cray, James Thornton|Used multiple functional units and scoreboarding.
+1965|I|Moore’s law|Gordon Moore|Predicted regular doubling of components on a chip.
+1965|M|Cache idea|Maurice Wilkes|Described a small fast “slave” memory in front of main memory.
+1966|I|Flynn’s taxonomy|Michael Flynn|Classified machines as SISD, SIMD, MISD and MIMD.
+1967|P|Tomasulo’s algorithm|Robert Tomasulo|Enabled out-of-order execution with register renaming.
+1967|I|Amdahl’s law|Gene Amdahl|Argued that the serial part of a task limits parallel speed-up.
+1968|M|DRAM|Robert Dennard|Patented the one-transistor memory cell.
+1971|P|Intel 4004|Federico Faggin, Ted Hoff, Stanley Mazor, Masatoshi Shima|Delivered a commercial single-chip microprocessor.
+1975|P|IBM 801 begins|John Cocke|Led the project that pioneered RISC principles.
+1976|P|Cray-1|Seymour Cray|Made vector supercomputing highly successful.
+1980|P|Berkeley RISC|David Patterson, Carlo Séquin|Developed RISC processors with register windows.
+1981|P|Stanford MIPS|John Hennessy|Developed a pipelined RISC design supported by the compiler.
+1985|P|ARM processor|Sophie Wilson, Steve Furber|Designed a simple, power-efficient RISC processor at Acorn.
+1988|M|RAID|David Patterson, Garth Gibson, Randy Katz|Combined inexpensive disks for speed and reliability.
+1995|P|Out-of-order goes mainstream|Intel Pentium Pro team|Brought dynamic execution to high-volume x86 processors.
+1995|P|Simultaneous multithreading|Dean Tullsen, Susan Eggers, Henry Levy|Showed how several threads can issue instructions in the same cycle.
+2001|P|Dual-core POWER4|IBM|Put two processor cores on one server chip.
+2006|P|CUDA|Ian Buck and NVIDIA|Opened GPUs to general-purpose parallel programming.
+2010|I|RISC-V|Krste Asanović, Andrew Waterman, Yunsup Lee, David Patterson|Started an open instruction set architecture at Berkeley.
+2015|P|Tensor Processing Unit|Norman Jouppi and Google team|Deployed a chip specialised for neural networks.
+2018|I|Turing Award for architecture|John Hennessy, David Patterson|Honoured for a quantitative approach to processor design (2017 award).
+2020|P|Apple M1|Apple|Brought a high-performance Arm system on chip with unified memory to personal computers.
+2022|H|UCIe chiplet standard|Industry consortium|Defined an open die-to-die link for combining chiplets.
+2024|I|RVA23 profile ratified|RISC-V International|Set a common baseline for RISC-V application processors.
+2025|M|HBM4 standard|JEDEC|Standardised the next generation of high-bandwidth memory for AI and computing.
+2025|I|Eckert-Mauchly Award|André Seznec|Recognised for work in computer architecture, notably branch prediction.
+2026|I|Eckert-Mauchly Award|Srinivas Devadas|Recognised for secure processor research, including Path ORAM.
+2026|P|Server-class RVA23 silicon|RISC-V industry|Server processors built to the RVA23 baseline began appearing.`.split("\n").map(l=>l.split("|"));
+let era=-1,tag="";
+const $=id=>document.getElementById(id);
+const eraOf=y=>eras.reduce((a,e,i)=>y>=e[1]?i:a,0);
+function chips(box,list,get,set){
+  $(box).innerHTML="";
+  list.forEach(([v,n])=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",get()===v);b.onclick=()=>{set(v);draw();$(box).querySelector("[aria-pressed=true]").focus()};$(box).append(b)});
+}
+function draw(){
+  chips("eras",[[-1,"All years"],...eras.map((e,i)=>[i,e[0]])],()=>era,v=>era=v);
+  chips("tags",[["","All themes"],...Object.entries(T)],()=>tag,v=>tag=v);
+  const q=$("q").value.trim().toLowerCase();
+  const hit=data.filter(d=>(era<0||eraOf(+d[0])===era)&&(!tag||d[1]===tag)&&d.join(" ").toLowerCase().includes(q));
+  $("count").textContent=hit.length?hit.length+" milestones shown":"No match. Try another word or choose All years and All themes.";
+  $("out").innerHTML=eras.map((e,i)=>{const r=hit.filter(d=>eraOf(+d[0])===i);return r.length?`<h2>${e[0]}</h2><ol>${r.map(([y,t,n,w,c])=>`<li><div class="y">${y}</div><article><h3>${n}</h3><p class="who">${w}</p><p>${c}</p><p class="tag">${T[t]}</p></article></li>`).join("")}</ol>`:""}).join("");
+}
+$("q").oninput=draw;
+draw();
+</script>
+</body>
+</html>
